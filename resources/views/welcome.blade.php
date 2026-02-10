@@ -1,487 +1,1141 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>For Muganthi ❤️</title>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Great+Vibes&family=Montserrat:wght@300;500&display=swap');
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Poovarasan S - Web Developer Portfolio</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #4A90E2 0%, #9B59B6 50%, #4A90E2 100%);
+      background-size: 400% 400%;
+      min-height: 100%;
+      overflow-x: hidden;
+      position: relative;
+      animation: gradientAnimation 15s ease infinite;
+    }
 
-        :root {
-            --primary: #ff0055;
-            --gold: #ffd700;
-            --glass: rgba(255, 255, 255, 0.1);
-            --glass-border: rgba(255, 255, 255, 0.2);
-            --text: #ffffff;
-        }
+    @keyframes gradientAnimation {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background:
+        radial-gradient(circle at 20% 30%, rgba(74, 144, 226, 0.4) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(155, 89, 182, 0.4) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(74, 144, 226, 0.3) 0%, transparent 50%);
+      pointer-events: none;
+      animation: floatingBubbles 20s ease-in-out infinite;
+    }
 
-        body {
-            background-color: #050505;
-            color: var(--text);
-            font-family: 'Montserrat', sans-serif;
-            overflow: hidden;
-            height: 100vh;
-            width: 100vw;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
+    @keyframes floatingBubbles {
+      0%, 100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+      }
+      25% {
+        opacity: 0.8;
+        transform: scale(1.2) rotate(90deg);
+      }
+      50% {
+        opacity: 0.9;
+        transform: scale(0.9) rotate(180deg);
+      }
+      75% {
+        opacity: 0.7;
+        transform: scale(1.3) rotate(270deg);
+      }
+    }
 
-        /* --- BACKGROUND CANVAS --- */
-        #starfield {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 1;
-        }
+    body::after {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background:
+        repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(255, 255, 255, 0.03) 2px, rgba(255, 255, 255, 0.03) 4px),
+        repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255, 255, 255, 0.03) 2px, rgba(255, 255, 255, 0.03) 4px);
+      pointer-events: none;
+      animation: gridMove 30s linear infinite;
+    }
 
-        /* --- UI LAYERS --- */
-        .layer {
-            position: absolute;
-            z-index: 10;
-            width: 100%;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            transition: opacity 1s ease, transform 1s ease;
-            pointer-events: none; /* Let clicks pass through initially */
-        }
+    @keyframes gridMove {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(50px, 50px); }
+    }
 
-        .active-layer {
-            opacity: 1;
-            pointer-events: all;
-        }
+    * {
+      box-sizing: border-box;
+    }
 
-        .hidden-layer {
-            opacity: 0;
-            transform: scale(1.1);
-            pointer-events: none;
-        }
+    .container {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 40px 20px;
+      position: relative;
+      z-index: 1;
+    }
 
-        /* --- SCENE 1: INTRO --- */
-        .intro-container {
-            background: var(--glass);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            padding: 40px;
-            border-radius: 20px;
-            border: 1px solid var(--glass-border);
-            max-width: 90%;
-            box-shadow: 0 0 30px rgba(255, 0, 85, 0.2);
-        }
+    .hero-section {
+      text-align: center;
+      padding: 60px 20px;
+      margin-bottom: 40px;
+      animation: fadeInDown 1s ease-out, float 6s ease-in-out infinite;
+      position: relative;
+    }
 
-        .cinematic-text {
-            font-family: 'Cinzel', serif;
-            font-size: 1.2rem;
-            letter-spacing: 2px;
-            margin-bottom: 20px;
-            opacity: 0;
-            animation: fadeIn 2s forwards;
-        }
+    @keyframes fadeInDown {
+      0% {
+        opacity: 0;
+        transform: translateY(-50px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
 
-        .name-glow {
-            font-family: 'Great Vibes', cursive;
-            font-size: 4rem;
-            color: var(--primary);
-            text-shadow: 0 0 10px var(--primary), 0 0 20px var(--primary);
-            margin: 10px 0;
-            display: block;
-            opacity: 0;
-            animation: fadeIn 2s forwards 1s; /* Delay */
-        }
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-20px);
+      }
+    }
 
-        .sender {
-            font-size: 0.9rem;
-            color: #aaa;
-            margin-top: 10px;
-            opacity: 0;
-            animation: fadeIn 2s forwards 2s;
-        }
+    .hero-name {
+      font-size: 48px;
+      font-weight: 800;
+      background: linear-gradient(45deg, #FFFFFF, #4A90E2, #9B59B6, #FFFFFF);
+      background-size: 300% 300%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin: 0 0 15px 0;
+      letter-spacing: -1px;
+      animation: rainbowText 5s ease infinite, textGlow 2s ease-in-out infinite;
+      filter: drop-shadow(0 0 30px rgba(255, 255, 255, 0.5));
+    }
 
-        .start-btn {
-            margin-top: 30px;
-            background: linear-gradient(45deg, var(--primary), #ff5e62);
-            border: none;
-            padding: 15px 40px;
-            color: white;
-            font-family: 'Cinzel', serif;
-            font-weight: 700;
-            border-radius: 30px;
-            cursor: pointer;
-            box-shadow: 0 0 20px rgba(255, 0, 85, 0.4);
-            transition: transform 0.2s, box-shadow 0.2s;
-            opacity: 0;
-            animation: fadeIn 1s forwards 3s;
-        }
+    @keyframes rainbowText {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
 
-        .start-btn:active { transform: scale(0.95); }
+    @keyframes textGlow {
+      0%, 100% {
+        filter: drop-shadow(0 0 30px rgba(255, 255, 255, 0.5)) brightness(1);
+      }
+      50% {
+        filter: drop-shadow(0 0 50px rgba(74, 144, 226, 0.8)) brightness(1.2);
+      }
+    }
 
-        /* --- SCENE 2: GAME --- */
-        .game-ui {
-            position: absolute;
-            top: 20px;
-            width: 100%;
-            text-align: center;
-        }
+    @media (min-width: 768px) {
+      .hero-name {
+        font-size: 64px;
+      }
+    }
 
-        .mission-text {
-            font-size: 1.2rem;
-            text-transform: uppercase;
-            letter-spacing: 3px;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
-        }
+    .hero-title {
+      font-size: 24px;
+      color: #ffffff;
+      margin: 0 0 30px 0;
+      font-weight: 500;
+      text-shadow: 0 0 20px rgba(255, 255, 255, 0.6), 0 0 30px rgba(74, 144, 226, 0.4);
+      animation: pulse 3s ease-in-out infinite;
+    }
 
-        .progress-ring {
-            width: 100px;
-            height: 4px;
-            background: #333;
-            margin: 10px auto;
-            border-radius: 2px;
-            overflow: hidden;
-        }
-        .progress-fill {
-            height: 100%;
-            width: 0%;
-            background: var(--gold);
-            box-shadow: 0 0 10px var(--gold);
-            transition: width 0.3s ease-out;
-        }
+    @keyframes pulse {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+      50% {
+        transform: scale(1.05);
+        opacity: 0.9;
+      }
+    }
 
-        /* --- SCENE 3: REVEAL (3D ROSE) --- */
-        .rose-container {
-            perspective: 1000px;
-            width: 200px;
-            height: 350px; /* Taller for stem */
-            position: relative;
-            margin-bottom: 20px;
-        }
+    @media (min-width: 768px) {
+      .hero-title {
+        font-size: 28px;
+      }
+    }
 
-        .flower {
-            position: relative;
-            width: 100%;
-            height: 200px;
-            transform-style: preserve-3d;
-            animation: rotateFlower 10s infinite linear;
-        }
+    .contact-pills {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 30px;
+    }
 
-        .petal-3d {
-            position: absolute;
-            width: 60px;
-            height: 80px;
-            background: linear-gradient(to bottom, #ff0055, #a30036);
-            border-radius: 50% 50% 0 50%;
-            top: 50px;
-            left: 70px;
-            transform-origin: bottom center;
-            box-shadow: 0 0 10px rgba(255,0,85,0.5);
-            opacity: 0.9;
-        }
+    .contact-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 24px;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      border-radius: 50px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.4s ease;
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+      animation: pillFloat 3s ease-in-out infinite;
+    }
 
-        /* Petal positioning */
-        .p1 { transform: rotateY(0deg) rotateX(30deg) translateZ(20px); }
-        .p2 { transform: rotateY(72deg) rotateX(30deg) translateZ(20px); }
-        .p3 { transform: rotateY(144deg) rotateX(30deg) translateZ(20px); }
-        .p4 { transform: rotateY(216deg) rotateX(30deg) translateZ(20px); }
-        .p5 { transform: rotateY(288deg) rotateX(30deg) translateZ(20px); }
+    @keyframes pillFloat {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-5px);
+      }
+    }
 
-        .p6 { transform: rotateY(36deg) rotateX(50deg) translateZ(35px) scale(1.1); opacity: 0.8; }
-        .p7 { transform: rotateY(108deg) rotateX(50deg) translateZ(35px) scale(1.1); opacity: 0.8; }
-        .p8 { transform: rotateY(180deg) rotateX(50deg) translateZ(35px) scale(1.1); opacity: 0.8; }
-        .p9 { transform: rotateY(252deg) rotateX(50deg) translateZ(35px) scale(1.1); opacity: 0.8; }
-        .p10 { transform: rotateY(324deg) rotateX(50deg) translateZ(35px) scale(1.1); opacity: 0.8; }
+    .contact-pill:nth-child(1) { animation-delay: 0s; }
+    .contact-pill:nth-child(2) { animation-delay: 0.2s; }
+    .contact-pill:nth-child(3) { animation-delay: 0.4s; }
+    .contact-pill:nth-child(4) { animation-delay: 0.6s; }
 
-        .center-bud {
-            position: absolute;
-            width: 40px;
-            height: 50px;
-            background: #80002a;
-            border-radius: 20px;
-            top: 70px;
-            left: 80px;
-            transform: translateZ(10px);
-        }
+    .contact-pill::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transition: left 0.5s ease;
+    }
 
-        /* Message Styling */
-        .final-msg {
-            font-family: 'Great Vibes', cursive;
-            font-size: 3.5rem;
-            color: var(--primary);
-            text-shadow: 0 0 20px rgba(255,0,85,0.8);
-            margin-bottom: 10px;
-            animation: slideUp 1s forwards;
-        }
+    .contact-pill:hover::before {
+      left: 100%;
+    }
 
-        .quote {
-            font-family: 'Cinzel', serif;
-            font-size: 0.9rem;
-            max-width: 80%;
-            line-height: 1.6;
-            color: #ddd;
-            margin: 0 auto;
-        }
+    .contact-pill:hover {
+      background: linear-gradient(135deg, rgba(74, 144, 226, 0.5), rgba(155, 89, 182, 0.5));
+      transform: translateY(-8px) scale(1.05);
+      box-shadow: 0 15px 35px rgba(74, 144, 226, 0.5), 0 0 30px rgba(155, 89, 182, 0.3);
+      border-color: rgba(255, 255, 255, 0.6);
+    }
 
-        /* --- ANIMATIONS --- */
-        @keyframes fadeIn { to { opacity: 1; } }
-        @keyframes rotateFlower {
-            0% { transform: rotateY(0deg); }
-            100% { transform: rotateY(360deg); }
-        }
-        @keyframes slideUp {
-            from { transform: translateY(50px); opacity: 0; }
-            to { transform: translateY(0); opacity: 1; }
-        }
+    .contact-pill svg {
+      width: 18px;
+      height: 18px;
+      fill: #ffffff;
+      animation: iconSpin 10s linear infinite;
+    }
 
-        /* --- PARTICLES CANVAS FOR GAME --- */
-        #gameCanvas {
-            position: absolute;
-            top: 0;
-            left: 0;
-            z-index: 5;
-            cursor: crosshair;
-        }
+    @keyframes iconSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
 
-    </style>
-</head>
-<body>
+    .contact-pill:hover svg {
+      animation: iconBounce 0.6s ease;
+      filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.8));
+    }
 
-    <canvas id="starfield"></canvas>
+    @keyframes iconBounce {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.3) rotate(180deg); }
+    }
 
-    <div id="scene-intro" class="layer active-layer">
-        <div class="intro-container">
-            <div class="cinematic-text">Identity Verified</div>
-            <span class="name-glow">Muganthi</span>
-            <div class="cinematic-text" style="margin-top:20px; font-size: 1rem;">Encrypted Surprise from <br><strong style="color:var(--gold)">Poovarasan</strong></div>
-            <button class="start-btn" onclick="startGame()">Decrypt Surprise</button>
-        </div>
+    .card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(20px);
+      border-radius: 20px;
+      border: 3px solid transparent;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.1)),
+        linear-gradient(135deg, #4A90E2, #9B59B6, #4A90E2);
+      background-origin: border-box;
+      background-clip: padding-box, border-box;
+      background-size: 100%, 300% 300%;
+      padding: 40px;
+      margin-bottom: 30px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2), 0 0 40px rgba(74, 144, 226, 0.3);
+      transition: all 0.5s ease;
+      opacity: 0;
+      transform: translateY(50px) rotateX(10deg);
+      position: relative;
+      overflow: hidden;
+      animation: borderFlow 5s ease infinite;
+    }
+
+    @keyframes borderFlow {
+      0% { background-position: 0%, 0% 50%; }
+      50% { background-position: 0%, 100% 50%; }
+      100% { background-position: 0%, 0% 50%; }
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+      transform: rotate(45deg);
+      animation: shimmer 3s infinite;
+    }
+
+    @keyframes shimmer {
+      0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+      100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+    }
+
+    .card.visible {
+      opacity: 1;
+      transform: translateY(0) rotateX(0deg);
+      animation: cardPulse 4s ease-in-out infinite, borderFlow 5s ease infinite;
+    }
+
+    @keyframes cardPulse {
+      0%, 100% {
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2), 0 0 40px rgba(74, 144, 226, 0.3);
+      }
+      50% {
+        box-shadow: 0 12px 48px rgba(0, 0, 0, 0.3), 0 0 60px rgba(155, 89, 182, 0.5);
+      }
+    }
+
+    .card:hover {
+      transform: translateY(-15px) scale(1.02);
+      box-shadow: 0 25px 80px rgba(0, 0, 0, 0.3), 0 0 80px rgba(74, 144, 226, 0.6), 0 0 100px rgba(155, 89, 182, 0.5);
+    }
+
+    .card-title {
+      font-size: 32px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #FFFFFF, #4A90E2, #9B59B6, #FFFFFF);
+      background-size: 200% 200%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin: 0 0 25px 0;
+      filter: drop-shadow(0 2px 10px rgba(255, 255, 255, 0.3));
+      animation: titleShift 4s ease infinite;
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes titleShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .card-content {
+      color: rgba(255, 255, 255, 0.95);
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      margin-top: 25px;
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    @media (min-width: 768px) {
+      .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .skill-category {
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 15px;
+      padding: 25px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      transition: all 0.3s ease;
+      opacity: 0;
+      transform: translateX(-150px);
+    }
+
+    .skill-category.slide-in {
+      animation: slideInToCenter 0.8s ease forwards;
+    }
+
+    .skill-category:nth-child(odd) {
+      transform: translateX(-150px);
+    }
+
+    .skill-category:nth-child(even) {
+      transform: translateX(150px);
+    }
+
+    .skill-category:nth-child(1) { animation-delay: 0.1s; }
+    .skill-category:nth-child(2) { animation-delay: 0.1s; }
+    .skill-category:nth-child(3) { animation-delay: 0.3s; }
+    .skill-category:nth-child(4) { animation-delay: 0.3s; }
+    .skill-category:nth-child(5) { animation-delay: 0.5s; }
+
+    @keyframes slideInToCenter {
+      0% {
+        opacity: 0;
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .skill-category:hover {
+      background: rgba(255, 255, 255, 0.15);
+      transform: scale(1.02);
+    }
+
+    .skill-category h3 {
+      font-size: 20px;
+      color: #ffffff;
+      margin: 0 0 15px 0;
+      font-weight: 600;
+      text-shadow: 0 2px 10px rgba(74, 144, 226, 0.5);
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .skill-tag {
+      display: inline-block;
+      padding: 8px 16px;
+      background: linear-gradient(135deg, rgba(74, 144, 226, 0.4), rgba(155, 89, 182, 0.4));
+      border-radius: 20px;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 500;
+      border: 2px solid rgba(255, 255, 255, 0.4);
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(74, 144, 226, 0.3);
+      animation: skillFloat 3s ease-in-out infinite;
+    }
+
+    @keyframes skillFloat {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-3px);
+      }
+    }
+
+    .skill-tag:nth-child(odd) { animation-delay: 0.1s; }
+    .skill-tag:nth-child(even) { animation-delay: 0.3s; }
+
+    .skill-tag::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+      transition: left 0.6s ease;
+    }
+
+    .skill-tag:hover::before {
+      left: 100%;
+    }
+
+    .skill-tag:hover {
+      background: linear-gradient(135deg, rgba(74, 144, 226, 0.7), rgba(155, 89, 182, 0.7));
+      transform: translateY(-5px) scale(1.15) rotate(2deg);
+      box-shadow: 0 8px 25px rgba(74, 144, 226, 0.6), 0 0 20px rgba(155, 89, 182, 0.5);
+      border-color: rgba(255, 255, 255, 0.8);
+    }
+
+    .experience-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 25px;
+      margin-top: 25px;
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    @media (min-width: 768px) {
+      .experience-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .experience-card {
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 15px;
+      padding: 30px;
+      border-left: 5px solid transparent;
+      border-image: linear-gradient(180deg, #4A90E2, #9B59B6) 1;
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 5px 20px rgba(74, 144, 226, 0.3);
+      animation: experienceGlow 4s ease-in-out infinite;
+      opacity: 0;
+    }
+
+    .experience-card:nth-child(1) {
+      transform: translateX(-150px);
+    }
+
+    .experience-card:nth-child(2) {
+      transform: translateY(150px);
+    }
+
+    .experience-card:nth-child(3) {
+      transform: translateX(150px);
+    }
+
+    .experience-card.slide-in {
+      animation: slideExperienceToCenter 0.8s ease forwards, experienceGlow 4s ease-in-out infinite 0.8s;
+    }
+
+    .experience-card:nth-child(1).slide-in { animation-delay: 0.1s, 0.9s; }
+    .experience-card:nth-child(2).slide-in { animation-delay: 0.1s, 0.9s; }
+    .experience-card:nth-child(3).slide-in { animation-delay: 0.1s, 0.9s; }
+
+    @keyframes slideExperienceToCenter {
+      0% {
+        opacity: 0;
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0) translateY(0);
+      }
+    }
+
+    @keyframes experienceGlow {
+      0%, 100% {
+        box-shadow: 0 5px 20px rgba(74, 144, 226, 0.3);
+      }
+      50% {
+        box-shadow: 0 8px 30px rgba(155, 89, 182, 0.5);
+      }
+    }
+
+    .experience-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+      transition: left 0.6s ease;
+    }
+
+    .experience-card:hover::before {
+      left: 100%;
+    }
+
+    .experience-card:hover {
+      background: rgba(255, 255, 255, 0.18);
+      transform: translateY(-10px) scale(1.02);
+      border-image: linear-gradient(180deg, #9B59B6, #4A90E2) 1;
+      box-shadow: 0 10px 40px rgba(74, 144, 226, 0.5), 0 0 30px rgba(155, 89, 182, 0.4);
+    }
+
+    .experience-period {
+      display: inline-block;
+      padding: 8px 16px;
+      background: linear-gradient(135deg, rgba(74, 144, 226, 0.5), rgba(155, 89, 182, 0.5));
+      border-radius: 25px;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 15px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      box-shadow: 0 4px 15px rgba(74, 144, 226, 0.4);
+      animation: periodPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes periodPulse {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.05);
+      }
+    }
+
+    .experience-title {
+      font-size: 22px;
+      color: #ffffff;
+      margin: 0 0 8px 0;
+      font-weight: 600;
+      text-shadow: 0 2px 10px rgba(74, 144, 226, 0.4);
+    }
+
+    .experience-company {
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.85);
+      margin: 0 0 15px 0;
+      font-weight: 500;
+    }
+
+    .experience-description {
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.9);
+      line-height: 1.7;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 25px;
+      margin-top: 25px;
+    }
+
+    @media (min-width: 768px) {
+      .project-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .project-card {
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 15px;
+      padding: 30px;
+      border: 3px solid transparent;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.08)),
+        linear-gradient(135deg, #4A90E2, #9B59B6, #4A90E2);
+      background-origin: border-box;
+      background-clip: padding-box, border-box;
+      background-size: 100%, 300% 300%;
+      transition: all 0.5s ease;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 8px 30px rgba(74, 144, 226, 0.3);
+      animation: projectFloat 5s ease-in-out infinite, projectBorder 5s ease infinite;
+    }
+
+    @keyframes projectFloat {
+      0%, 100% {
+        transform: translateY(0px);
+        box-shadow: 0 8px 30px rgba(74, 144, 226, 0.3);
+      }
+      50% {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 45px rgba(155, 89, 182, 0.5);
+      }
+    }
+
+    @keyframes projectBorder {
+      0% { background-position: 0%, 0% 50%; }
+      50% { background-position: 0%, 100% 50%; }
+      100% { background-position: 0%, 0% 50%; }
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+      animation: rotate 10s linear infinite;
+    }
+
+    @keyframes rotate {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .project-card:hover {
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.18)),
+        linear-gradient(135deg, #4A90E2, #9B59B6, #4A90E2);
+      transform: translateY(-15px) scale(1.03) rotateY(5deg);
+      box-shadow: 0 20px 60px rgba(74, 144, 226, 0.6), 0 0 50px rgba(155, 89, 182, 0.5);
+    }
+
+    .project-name {
+      font-size: 20px;
+      background: linear-gradient(135deg, #FFFFFF, #4A90E2, #9B59B6, #FFFFFF);
+      background-size: 200% 200%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin: 0 0 15px 0;
+      font-weight: 600;
+      animation: nameShine 3s ease-in-out infinite;
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes nameShine {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, rgba(74, 144, 226, 0.4), rgba(155, 89, 182, 0.4));
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 15px;
+      padding: 8px 16px;
+      border-radius: 20px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      transition: all 0.4s ease;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 4px 15px rgba(74, 144, 226, 0.3);
+    }
+
+    .project-link:hover {
+      background: linear-gradient(135deg, rgba(74, 144, 226, 0.7), rgba(155, 89, 182, 0.7));
+      transform: translateX(10px) scale(1.05);
+      box-shadow: 0 6px 25px rgba(74, 144, 226, 0.6), 0 0 20px rgba(155, 89, 182, 0.5);
+      border-color: rgba(255, 255, 255, 0.6);
+    }
+
+    .project-description {
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 14px;
+      line-height: 1.7;
+      margin-bottom: 15px;
+      flex-grow: 1;
+    }
+
+    .project-features {
+      list-style: none;
+      padding: 0;
+      margin: 15px 0 0 0;
+    }
+
+    .project-features li {
+      padding: 8px 0 8px 25px;
+      position: relative;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .project-features li:before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      color: #4A90E2;
+      font-weight: bold;
+      text-shadow: 0 0 10px rgba(74, 144, 226, 0.6);
+    }
+
+    .languages-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      margin-top: 25px;
+    }
+
+    @media (min-width: 768px) {
+      .languages-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .language-card {
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 15px;
+      padding: 40px 30px;
+      text-align: center;
+      border: 3px solid transparent;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.08)),
+        linear-gradient(135deg, #4A90E2, #9B59B6, #4A90E2);
+      background-origin: border-box;
+      background-clip: padding-box, border-box;
+      background-size: 100%, 300% 300%;
+      transition: all 0.5s ease;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 8px 30px rgba(74, 144, 226, 0.3);
+      animation: languageGlow 4s ease-in-out infinite, langBorder 5s ease infinite;
+    }
+
+    @keyframes languageGlow {
+      0%, 100% {
+        box-shadow: 0 8px 30px rgba(74, 144, 226, 0.3);
+      }
+      50% {
+        box-shadow: 0 12px 45px rgba(155, 89, 182, 0.6);
+      }
+    }
+
+    @keyframes langBorder {
+      0% { background-position: 0%, 0% 50%; }
+      50% { background-position: 0%, 100% 50%; }
+      100% { background-position: 0%, 0% 50%; }
+    }
+
+    .language-card::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, transparent 70%);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s ease, height 0.6s ease;
+    }
+
+    .language-card:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+
+    .language-card:hover {
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.18)),
+        linear-gradient(135deg, #4A90E2, #9B59B6, #4A90E2);
+      transform: scale(1.1) rotateZ(5deg);
+      box-shadow: 0 20px 60px rgba(74, 144, 226, 0.7), 0 0 50px rgba(155, 89, 182, 0.6);
+    }
+
+    .language-card h3 {
+      font-size: 28px;
+      background: linear-gradient(135deg, #FFFFFF, #4A90E2, #9B59B6, #FFFFFF);
+      background-size: 200% 200%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin: 0 0 10px 0;
+      font-weight: 700;
+      animation: langTitleShine 3s ease-in-out infinite;
+      position: relative;
+      z-index: 1;
+      filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.3));
+    }
+
+    @keyframes langTitleShine {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .language-card p {
+      font-size: 16px;
+      color: #ffffff;
+      margin: 0;
+      position: relative;
+      z-index: 1;
+      text-shadow: 0 2px 10px rgba(74, 144, 226, 0.4);
+      font-weight: 500;
+    }
+
+    @media (max-width: 768px) {
+      .hero-name {
+        font-size: 36px;
+      }
+
+      .hero-title {
+        font-size: 20px;
+      }
+
+      .card {
+        padding: 25px;
+      }
+
+      .card-title {
+        font-size: 26px;
+      }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body ng-app="portfolioApp" ng-controller="MainController">
+  <div class="container">
+   <section class="hero-section">
+    <h1 class="hero-name">@{{config.name}}</h1>
+    <p class="hero-title">@{{config.title}}</p>
+    <div class="contact-pills"><a href="mailto:@{{config.email}}" class="contact-pill">
+      <svg viewbox="0 0 24 24">
+       <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+      </svg> @{{config.email}} </a>
+     <div class="contact-pill">
+      <svg viewbox="0 0 24 24">
+       <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
+      </svg> @{{config.phone}}
+     </div><a href="https://@{{config.linkedin}}" target="_blank" rel="noopener noreferrer" class="contact-pill">
+      <svg viewbox="0 0 24 24">
+       <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z" />
+      </svg> LinkedIn </a>
+     <div class="contact-pill">
+      <svg viewbox="0 0 24 24">
+       <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
+      </svg> @{{config.location}}
+     </div>
     </div>
-
-    <div id="scene-game" class="layer hidden-layer">
-        <div class="game-ui">
-            <div class="mission-text">Catch 5 Golden Fireflies</div>
-            <div class="progress-ring"><div class="progress-fill" id="progressFill"></div></div>
-        </div>
-        <canvas id="gameCanvas"></canvas>
+   </section>
+   <div class="card">
+    <h2 class="card-title">Professional Summary</h2>
+    <div class="card-content">
+     @{{config.summary}}
     </div>
-
-    <div id="scene-reveal" class="layer hidden-layer">
-        <div class="rose-container">
-            <div class="flower">
-                <div class="center-bud"></div>
-                <div class="petal-3d p1"></div>
-                <div class="petal-3d p2"></div>
-                <div class="petal-3d p3"></div>
-                <div class="petal-3d p4"></div>
-                <div class="petal-3d p5"></div>
-                <div class="petal-3d p6"></div>
-                <div class="petal-3d p7"></div>
-                <div class="petal-3d p8"></div>
-                <div class="petal-3d p9"></div>
-                <div class="petal-3d p10"></div>
-            </div>
-        </div>
-        <h1 class="final-msg">Happy Rose Day!</h1>
-        <p class="quote">"In a universe full of stars, my eyes always search for you."<br><br>- Forever yours, Poovarasan</p>
+   </div>
+   <div class="card">
+    <h2 class="card-title">Technical Skills</h2>
+    <div class="skills-grid">
+     <div class="skill-category">
+      <h3>Front-End</h3>
+      <div class="skill-tags"><span class="skill-tag">AngularJS</span> <span class="skill-tag">Angular</span> <span class="skill-tag">HTML5</span> <span class="skill-tag">CSS3</span> <span class="skill-tag">JavaScript</span>
+      </div>
+     </div>
+     <div class="skill-category">
+      <h3>Back-End</h3>
+      <div class="skill-tags"><span class="skill-tag">Laravel</span> <span class="skill-tag">PHP</span>
+      </div>
+     </div>
+     <div class="skill-category">
+      <h3>Databases</h3>
+      <div class="skill-tags"><span class="skill-tag">MySQL</span>
+      </div>
+     </div>
+     <div class="skill-category">
+      <h3>Mobile Development</h3>
+      <div class="skill-tags"><span class="skill-tag">Flutter</span>
+      </div>
+     </div>
+     <div class="skill-category">
+      <h3>DevOps &amp; Deployment</h3>
+      <div class="skill-tags"><span class="skill-tag">Server Handling</span> <span class="skill-tag">Hosting</span> <span class="skill-tag">Google Play</span> <span class="skill-tag">API Integration</span>
+      </div>
+     </div>
     </div>
+   </div>
+   <div class="card">
+    <h2 class="card-title">Professional Experience</h2>
+    <div class="experience-grid">
+     <div class="experience-card"><span class="experience-period">2025 - Present</span>
+      <h3 class="experience-title">Web Developer</h3>
+      <p class="experience-company">Tecnozard Private Limited</p>
+      <p class="experience-description">Expanding my expertise in building dynamic and user-friendly web applications.</p>
+     </div>
+     <div class="experience-card"><span class="experience-period">2024 - 2025</span>
+      <h3 class="experience-title">Front-End Developer</h3>
+      <p class="experience-company">Thikse Software Solutions</p>
+      <p class="experience-description">Worked on a live e-commerce project, gaining valuable experience in developing and optimizing real-world applications.</p>
+     </div>
+     <div class="experience-card"><span class="experience-period">2024</span>
+      <h3 class="experience-title">Front-End Developer Intern</h3>
+      <p class="experience-company">Thikse Software Solutions</p>
+      <p class="experience-description">Gained hands-on experience in building user-friendly and responsive web applications.</p>
+     </div>
+    </div>
+   </div>
+   <div class="card">
+    <h2 class="card-title">Featured Projects</h2>
+    <div class="project-grid">
+     <div class="project-card">
+      <h3 class="project-name">Fastpikcab - Taxi Booking Platform</h3><a href="https://www.fastpikcab.com" target="_blank" rel="noopener noreferrer" class="project-link"> Visit Live Site → </a>
+      <p class="project-description">Led the development of a dynamic, single-page taxi booking platform using AngularJS for the front-end and Laravel (PHP) for the back-end.</p>
+      <ul class="project-features">
+       <li>Built responsive and interactive UI with AngularJS</li>
+       <li>Engineered secure back-end API using Laravel</li>
+       <li>Developed comprehensive admin dashboard</li>
+       <li>Managed full deployment with optimized server configuration</li>
+      </ul>
+     </div>
+     <div class="project-card">
+      <h3 class="project-name">Sivanarpanam - Donation Platform</h3><a href="https://www.sivanarpanam.com" target="_blank" rel="noopener noreferrer" class="project-link"> Visit Live Site → </a>
+      <p class="project-description">Developed a multi-platform donation application featuring a Flutter mobile app and responsive web portal built with AngularJS and Laravel.</p>
+      <ul class="project-features">
+       <li>Created user-facing web application with AngularJS</li>
+       <li>Designed secure admin panel for managing donations</li>
+       <li>Built cross-platform mobile app using Flutter</li>
+       <li>Implemented centralized API for consistent data handling</li>
+      </ul>
+     </div>
+     <div class="project-card">
+      <h3 class="project-name">Refflow AC - Corporate Website</h3><a href="https://www.refflow.com" target="_blank" rel="noopener noreferrer" class="project-link"> Visit Live Site → </a>
+      <p class="project-description">Developed a dynamic single-page corporate website using AngularJS and Laravel.</p>
+      <ul class="project-features">
+       <li>Utilized AngularJS to build modern, fast-loading interactive front-end</li>
+       <li>Implemented lightweight Laravel back-end</li>
+       <li>Created effective showcase of company services</li>
+      </ul>
+     </div>
+     <div class="project-card">
+      <h3 class="project-name">Shine Organics E-Commerce Projects</h3>
+      <p class="project-description">Worked on two e-commerce platforms: Shine Organic (cosmetics) and SheShine (jewelry).</p>
+      <ul class="project-features">
+       <li>Designed and implemented dynamic front-end functionalities</li>
+       <li>Integrated MinIO object storage for efficient image handling</li>
+       <li>Managed product photos and user-uploaded content</li>
+      </ul>
+     </div>
+    </div>
+   </div>
+   <div class="card">
+    <h2 class="card-title">Languages</h2>
+    <div class="languages-grid">
+     <div class="language-card">
+      <h3>English</h3>
+      <p>Professional Proficiency</p>
+     </div>
+     <div class="language-card">
+      <h3>Tamil</h3>
+      <p>Native Proficiency</p>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Intersection Observer for card animations
+      const cards = document.querySelectorAll('.card');
 
-    <script>
-        /* --- STATE MANAGEMENT --- */
-        let gameState = 'intro'; // intro, game, reveal
-        let score = 0;
-        const maxScore = 5;
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+      };
 
-        // Transitions
-        function startGame() {
-            gameState = 'game';
-            transition('scene-intro', 'scene-game');
-            initGame();
-        }
-
-        function winGame() {
-            gameState = 'reveal';
-            // Explosion effect
-            createExplosion();
-
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry, index) => {
+          if (entry.isIntersecting) {
             setTimeout(() => {
-                transition('scene-game', 'scene-reveal');
-            }, 1000);
-        }
+              entry.target.classList.add('visible');
+            }, index * 100);
+          }
+        });
+      }, observerOptions);
 
-        function transition(hideId, showId) {
-            document.getElementById(hideId).classList.remove('active-layer');
-            document.getElementById(hideId).classList.add('hidden-layer');
+      cards.forEach(card => {
+        observer.observe(card);
+      });
 
-            setTimeout(() => {
-                document.getElementById(showId).classList.remove('hidden-layer');
-                document.getElementById(showId).classList.add('active-layer');
-            }, 500);
-        }
+      // Intersection Observer for skill categories
+      const skillCategories = document.querySelectorAll('.skill-category');
+      const skillObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('slide-in');
+          }
+        });
+      }, observerOptions);
 
-        /* --- BACKGROUND STARFIELD --- */
-        const starCanvas = document.getElementById('starfield');
-        const sCtx = starCanvas.getContext('2d');
-        let width, height;
+      skillCategories.forEach(category => {
+        skillObserver.observe(category);
+      });
 
-        function resize() {
-            width = starCanvas.width = window.innerWidth;
-            height = starCanvas.height = window.innerHeight;
-        }
-        window.addEventListener('resize', resize);
-        resize();
+      // Intersection Observer for experience cards
+      const experienceCards = document.querySelectorAll('.experience-card');
+      const experienceObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('slide-in');
+          }
+        });
+      }, observerOptions);
 
-        const stars = Array.from({ length: 100 }, () => ({
-            x: Math.random() * width,
-            y: Math.random() * height,
-            size: Math.random() * 2,
-            speed: Math.random() * 0.5 + 0.1
-        }));
+      experienceCards.forEach(card => {
+        experienceObserver.observe(card);
+      });
+    });
 
-        function animateStars() {
-            sCtx.clearRect(0, 0, width, height);
-            sCtx.fillStyle = "white";
-            stars.forEach(star => {
-                sCtx.beginPath();
-                sCtx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
-                sCtx.fill();
-                star.y -= star.speed;
-                if (star.y < 0) star.y = height;
-            });
-            requestAnimationFrame(animateStars);
-        }
-        animateStars();
+    const defaultConfig = {
+      name: "Poovarasan S",
+      title: "Web Developer",
+      phone: "+919597258671",
+      email: "s.poovarasanpoov@gmail.com",
+      linkedin: "www.linkedin.com/in/poovarasan0813",
+      location: "Villupuram, Tamil Nadu",
+      summary: "Dynamic and results-oriented Web Developer with over a year of hands-on experience in designing, developing, and deploying full-stack web and mobile applications. Proficient in AngularJS, Laravel (PHP), and Flutter, with a proven track record of building e-commerce platforms, booking systems, and donation applications from concept to completion. Skilled in API integration, payment gateway implementation, and creating comprehensive admin management dashboards."
+    };
 
+    angular.module('portfolioApp', [])
+      .controller('MainController', ['$scope', function($scope) {
+        $scope.config = window.elementSdk ? window.elementSdk.config : defaultConfig;
+      }]);
 
-        /* --- GAME LOGIC (FIREFLIES) --- */
-        const gameCanvas = document.getElementById('gameCanvas');
-        const gCtx = gameCanvas.getContext('2d');
-        let fireflies = [];
-        let animationId;
+    async function onConfigChange(config) {
+      const scope = angular.element(document.body).scope();
+      scope.$apply(function() {
+        scope.config = config;
+      });
+    }
 
-        function initGame() {
-            gameCanvas.width = window.innerWidth;
-            gameCanvas.height = window.innerHeight;
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      };
+    }
 
-            // Spawn fireflies periodically
-            setInterval(() => {
-                if(gameState === 'game' && fireflies.length < 15) spawnFirefly();
-            }, 500);
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ["name", config.name || defaultConfig.name],
+        ["title", config.title || defaultConfig.title],
+        ["phone", config.phone || defaultConfig.phone],
+        ["email", config.email || defaultConfig.email],
+        ["linkedin", config.linkedin || defaultConfig.linkedin],
+        ["location", config.location || defaultConfig.location],
+        ["summary", config.summary || defaultConfig.summary]
+      ]);
+    }
 
-            animateGame();
-
-            // Touch/Click interaction
-            gameCanvas.addEventListener('mousedown', handleTap);
-            gameCanvas.addEventListener('touchstart', (e) => {
-                handleTap(e.touches[0]);
-                e.preventDefault();
-            }, {passive: false});
-        }
-
-        function spawnFirefly() {
-            const isGolden = Math.random() > 0.6; // 40% chance of golden target
-            fireflies.push({
-                x: Math.random() * width,
-                y: height + 20,
-                radius: isGolden ? 15 : 8,
-                color: isGolden ? '#ffd700' : '#ff0055', // Gold or Red
-                speedY: Math.random() * 2 + 1,
-                speedX: (Math.random() - 0.5) * 2,
-                isTarget: isGolden,
-                life: 100
-            });
-        }
-
-        function animateGame() {
-            if(gameState !== 'game') return;
-            gCtx.clearRect(0, 0, width, height);
-
-            for (let i = fireflies.length - 1; i >= 0; i--) {
-                let f = fireflies[i];
-
-                // Move
-                f.y -= f.speedY;
-                f.x += f.speedX + Math.sin(f.y * 0.05) * 2; // Wavy movement
-
-                // Draw Glow
-                const gradient = gCtx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.radius * 2);
-                gradient.addColorStop(0, f.color);
-                gradient.addColorStop(1, 'rgba(0,0,0,0)');
-                gCtx.fillStyle = gradient;
-                gCtx.beginPath();
-                gCtx.arc(f.x, f.y, f.radius * 2, 0, Math.PI * 2);
-                gCtx.fill();
-
-                // Core
-                gCtx.fillStyle = '#fff';
-                gCtx.beginPath();
-                gCtx.arc(f.x, f.y, f.radius * 0.3, 0, Math.PI * 2);
-                gCtx.fill();
-
-                // Remove off-screen
-                if (f.y < -50) fireflies.splice(i, 1);
-            }
-            requestAnimationFrame(animateGame);
-        }
-
-        function handleTap(e) {
-            if(gameState !== 'game') return;
-
-            const rect = gameCanvas.getBoundingClientRect();
-            const tapX = e.clientX - rect.left;
-            const tapY = e.clientY - rect.top;
-
-            for (let i = fireflies.length - 1; i >= 0; i--) {
-                let f = fireflies[i];
-                const dist = Math.hypot(tapX - f.x, tapY - f.y);
-
-                // Hit detection (lenient)
-                if (dist < f.radius * 3) {
-                    if (f.isTarget) {
-                        score++;
-                        document.getElementById('progressFill').style.width = (score / maxScore * 100) + '%';
-
-                        // Particle Burst
-                        createBurst(f.x, f.y, f.color);
-
-                        if (score >= maxScore) {
-                            winGame();
-                        }
-                    }
-                    fireflies.splice(i, 1);
-                    break; // One per tap
-                }
-            }
-        }
-
-        function createBurst(x, y, color) {
-            // Simple visual feedback burst (optional enhancement could go here)
-            // For now, we rely on the removal of the dot and the progress bar
-        }
-
-        function createExplosion() {
-            // A final white flash
-            const flash = document.createElement('div');
-            flash.style.position = 'absolute';
-            flash.style.top = '0';
-            flash.style.left = '0';
-            flash.style.width = '100vw';
-            flash.style.height = '100vh';
-            flash.style.background = 'white';
-            flash.style.zIndex = '100';
-            flash.style.transition = 'opacity 1s';
-            document.body.appendChild(flash);
-
-            setTimeout(() => {
-                flash.style.opacity = '0';
-                setTimeout(() => flash.remove(), 1000);
-            }, 100);
-        }
-
-    </script>
-</body>
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a05db574622937a',t:'MTc2MzQ1MjAxNS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
